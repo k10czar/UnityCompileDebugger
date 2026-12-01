@@ -4,26 +4,28 @@ Small utility to show the time it takes to compile and assembly reload.
 
 ## Usage
 
-Just by installing this in your project it will load itself on every reload.
-
-If you want to see the report, you can open the utility window at `K10 > Unity Compilation Debugger`.
-
-### Logs
-
-By default it will use the console to print the total reloading time.
-
-You can see an example log here:
+Just by installing this in your project it will load itself on every reload, and log one report after each script compilation:
 
 ```
-Compilation Report: 4.14s
-
-	Compilation: 1.42s
-	Assembly Reload: 2.72s
+⏱️ Compile + reload 16.99s  🛠 6.2s · 🔄 10.8s · 📦 5 assemblies  ▲ +0.3s vs avg 16.7s  ⚙️
+🐢 Assembly-CSharp 5.3s (C# 1.5s + IL 3.9s)  ·  Assembly-CSharp-Editor 2.5s (C# 0.7s + IL 1.8s)  ·  ...
+🔄 Awake after restore 3.1s  ·  [InitializeOnLoad] 2.4s  ·  Create domain 0.6s
 ```
 
-#### Disabling the logs
+- **Total, compile and reload**: timed with Unity's compilation and assembly reload events.
+- **Slowest assemblies**: C# compile and IL post-processing per assembly, read from `Library/Bee/backend*.traceevents` (the script build's own trace).
+- **Slowest reload steps**: read from the editor log's `Domain Reload Profiling` block (`[InitializeOnLoad]` is editor code running at every reload).
+- **Trend**: compared with the average of the last 10 compilations.
 
-If you wish to disable the logs, you can set this in the checkbox in the utility window.
+The details are read from files Unity already writes, after the reload is over, so nothing is slowed down.
+
+### Settings
+
+Click the ⚙️ in the log, or open `Preferences > K10 > Compilation Report`: turn the log on or off and choose how many assemblies and reload steps it names. The settings are per user (EditorPrefs).
+
+### Window
+
+`K10 > Unity Compilation Debugger` shows the last report with bars (every reload step, the slowest assemblies) and the last 30 compilations with their average, best and worst.
 
 ## Installation
 
